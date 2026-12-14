@@ -1,20 +1,21 @@
 /* Portfolio of Josep Maria Wänseth. Plain CSS, no libraries. */
 :root {
-  --navy: #16324a;
-  --desk: #0f2536;
-  --ink: #14263a;
-  --soft: #4d6175;
-  --line: #d5dee6;
-  --paper: #f7fafb;
-  --mint: #4cc2a0;
-  --green: #0f6f57;
+  color-scheme: dark;
+  --navy: #10273a;
+  --desk: #091620;
+  --paper: #0b1823;
+  --panel: #0f2130;
+  --line: #22394c;
+  --ink: #eaf1f7;
+  --soft: #a9bbcb;
+  --mint: #55cfac;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: var(--green); }
+a { color: var(--mint); }
 a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
 .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
 
@@ -23,7 +24,8 @@ a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-ra
 nav { display: flex; gap: 1.75rem; padding-top: 1.5rem; }
 nav a { color: #d3e2f4; text-decoration: none; font-weight: 600; font-size: 1rem; }
 nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: .3em; }
-.intro { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+.intro { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+.photo { flex: none; width: clamp(170px, 21vw, 240px); border-radius: 50%; border: 5px solid var(--mint); }
 h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
 .role { margin-top: .6rem; color: var(--mint); font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 600; }
 .lead { margin-top: 1rem; max-width: 38em; color: #d3e2f4; font-size: 1.15rem; text-wrap: pretty; }
@@ -39,8 +41,7 @@ section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
 .project { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
 .project:last-child { border: 0; padding-bottom: 0; }
-.project > img { width: 100%; aspect-ratio: 1200 / 640; object-fit: cover; border-radius: 10px; }
-.project > img.top { object-position: 50% 9%; }
+.project > img { width: 100%; border-radius: 10px; }
 .project h3 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; }
 .what { margin-top: .5rem; font-size: 1.125rem; }
 .project ul { margin-top: .9rem; padding-left: 1.1rem; color: var(--soft); }
@@ -51,12 +52,20 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing:
 .links { display: flex; gap: 1.5rem; margin-top: .6rem; }
 .links a { display: inline-block; padding-block: .45rem; font-weight: 600; text-underline-offset: .25em; }
 
+/* Game clips, with a small play and pause button */
+.clip { position: relative; overflow: hidden; border-radius: 10px; background: var(--desk); }
+.clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.clip button { position: absolute; right: .6rem; bottom: .6rem; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgb(5 14 21 / .78); cursor: pointer; }
+.clip button:hover { background: #050e15; }
+.clip button:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+.clip button::before { content: ""; display: block; margin: auto; width: 14px; height: 16px; background: #fff; }
+.clip .play::before { clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+.clip .pause::before { clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%); }
+
 /* Game jams */
-.jams { background: #e4eef0; }
+.jams { background: var(--panel); }
 .sub { margin-top: .5rem; color: var(--soft); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 2rem; margin-top: 2rem; }
-.cards img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
-.cards .pixel { image-rendering: pixelated; object-position: 50% 25%; }
 .cards h3 { margin: 1rem 0 .25rem; font-size: 1.3rem; }
 .cards .tech { margin-top: .5rem; }
 
@@ -69,10 +78,12 @@ dt { font-weight: 600; }
 .tools div { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem 1.5rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
 
 /* Contact */
-footer { background: var(--navy); color: #fff; padding-block: clamp(3rem, 7vw, 5rem); }
+footer { background: var(--navy); padding-block: clamp(3rem, 7vw, 5rem); }
 footer p { margin-top: .5rem; color: #d3e2f4; font-size: 1.125rem; }
 
 @media (max-width: 700px) {
+  .intro { flex-direction: column; align-items: flex-start; }
+  .photo { width: 120px; border-width: 4px; }
   .desk { width: 100%; margin: 0; transform: none; }
   .project { grid-template-columns: 1fr; }
   .tools div { grid-template-columns: 1fr; }

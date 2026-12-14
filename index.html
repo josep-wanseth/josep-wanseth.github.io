@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Josep Maria Wänseth · Software Developer</title>
 <meta name="description" content="Software developer in Stockholm working with C#, Java, SQL, Azure and Python. Projects, experience and contact.">
-<meta name="theme-color" content="#16324a">
+<meta name="theme-color" content="#10273a">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://josep-wanseth.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://josep-wanseth.github.io/">
@@ -15,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script src="clips.js" defer></script>
 </head>
 <body>
 
@@ -25,14 +27,17 @@
     <a href="#contact">Contact</a>
   </nav>
   <div class="wrap intro">
-    <h1>Josep Maria Wänseth</h1>
-    <p class="role">Software Developer in Stockholm</p>
-    <p class="lead">I work with C#, Java and SQL, and I've studied Azure cloud development and Python for AI. I'm looking for a job as a developer, in Stockholm or remote.</p>
-    <p class="actions">
-      <a class="btn main" href="#projects">See my projects</a>
-      <a class="btn" href="https://www.linkedin.com/in/jose-maria-wanseth-rodriguez/">LinkedIn</a>
-      <a class="btn" href="https://github.com/josep-wanseth">GitHub</a>
-    </p>
+    <img class="photo" src="img/josep.webp" width="400" height="400" alt="Josep Maria Wänseth">
+    <div>
+      <h1>Josep Maria Wänseth</h1>
+      <p class="role">Software Developer in Stockholm</p>
+      <p class="lead">I work with C#, Java and SQL, and I've studied Azure cloud development and Python for AI. I'm looking for a job as a developer, in Stockholm or remote.</p>
+      <p class="actions">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/jose-maria-wanseth-rodriguez/">LinkedIn</a>
+        <a class="btn" href="https://github.com/josep-wanseth">GitHub</a>
+      </p>
+    </div>
   </div>
   <picture>
     <source media="(max-width: 700px)" srcset="img/desk-small.webp">
@@ -76,7 +81,7 @@
     </article>
 
     <article class="project">
-      <img class="top" src="img/mftp.webp" width="1120" height="1120" loading="lazy" alt="Cover of MFTP The Game: snowy forest with a moose">
+      <div class="clip"><video src="video/mftp.mp4" poster="img/mftp.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="MFTP The Game: catching animals and dodging cutlery"></video></div>
       <div>
         <h3>MFTP The Game</h3>
         <p class="what">Browser game for Meatballs for the People, a restaurant in Stockholm.</p>
@@ -92,7 +97,7 @@
     </article>
 
     <article class="project">
-      <img src="img/png-pony-not-genuine.webp" width="1200" height="626" loading="lazy" alt="PNG: Pony Not Genuine, pixel art room with eight minigames on the monitor">
+      <div class="clip"><video src="video/png-pony-not-genuine.mp4" poster="img/png-pony-not-genuine.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="PNG: Pony Not Genuine, five of its minigames"></video></div>
       <div>
         <h3>PNG: Pony Not Genuine</h3>
         <p class="what">A browser game I made to learn to work with Claude and AI tools.</p>
@@ -113,21 +118,21 @@
       <p class="sub">Small games made in a team, with a few days to finish them.</p>
       <div class="cards">
         <article>
-          <a href="https://truesoul.itch.io/lilmon"><img src="img/lilmon.webp" width="900" height="510" loading="lazy" alt="Lil'Mon"></a>
+          <div class="clip"><video src="video/lilmon.mp4" poster="img/lilmon.webp" width="720" height="404" muted loop playsinline preload="none" aria-label="Lil'Mon: the pet's room and the minigame where it catches meat"></video></div>
           <h3>Lil'Mon</h3>
           <p>Virtual pet game made in seven days. I did the programming, with a 2D artist.</p>
           <p class="tech">C#, Unity</p>
           <p class="links"><a href="https://truesoul.itch.io/lilmon">Play it</a></p>
         </article>
         <article>
-          <a href="https://epaezrubio.itch.io/anhell"><img src="img/anhell.webp" width="600" height="374" loading="lazy" alt="Anhell"></a>
+          <div class="clip"><video src="video/anhell.mp4" poster="img/anhell.webp" width="720" height="404" muted loop playsinline preload="none" aria-label="Anhell: demons walking towards the player"></video></div>
           <h3>Anhell</h3>
           <p>Survival game made in five days by a team of six. I was one of the three programmers.</p>
           <p class="tech">C#, Unity</p>
           <p class="links"><a href="https://epaezrubio.itch.io/anhell">Play it</a></p>
         </article>
         <article>
-          <a href="https://poltergeisha3.itch.io/crunch-wrap-supreme-final-final-v183"><img class="pixel" src="img/crunch-wrap.webp" width="640" height="480" loading="lazy" alt="Crunch Wrap Supreme"></a>
+          <div class="clip"><video src="video/crunch-wrap.mp4" poster="img/crunch-wrap.webp" width="720" height="404" muted loop playsinline preload="none" aria-label="Crunch Wrap Supreme: the office and the programming world"></video></div>
           <h3>Crunch Wrap Supreme</h3>
           <p>Puzzle game made in seven days with an artist and a musician. I did the programming.</p>
           <p class="tech">GameMaker</p>
