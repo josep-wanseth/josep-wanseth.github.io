@@ -1,0 +1,81 @@
+/* Portfolio of Josep Maria Wänseth. Plain CSS, no libraries. */
+:root {
+  --navy: #16324a;
+  --desk: #0f2536;
+  --ink: #14263a;
+  --soft: #4d6175;
+  --line: #d5dee6;
+  --paper: #f7fafb;
+  --mint: #4cc2a0;
+  --green: #0f6f57;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--green); }
+a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+/* Top: navy, with the projects on the desk */
+.hero { background: linear-gradient(var(--navy) calc(100% - 2rem), var(--desk) 0); color: #fff; overflow: hidden; }
+nav { display: flex; gap: 1.75rem; padding-top: 1.5rem; }
+nav a { color: #d3e2f4; text-decoration: none; font-weight: 600; font-size: 1rem; }
+nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: .3em; }
+.intro { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(1.5rem, 3vw, 2.5rem); }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -.025em; text-wrap: balance; }
+.role { margin-top: .6rem; color: var(--mint); font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-weight: 600; }
+.lead { margin-top: 1rem; max-width: 38em; color: #d3e2f4; font-size: 1.15rem; text-wrap: pretty; }
+.desk { width: max(100%, 1180px); max-width: none; margin-inline: 50%; transform: translateX(-50%); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 1.2rem; border: 2px solid #56708a; border-radius: 8px; color: #fff; font-weight: 600; text-decoration: none; }
+.btn:hover { border-color: #fff; }
+.btn.main { background: var(--mint); border-color: var(--mint); color: #08251c; }
+.btn.main:hover { background: #7ad9bd; border-color: #7ad9bd; }
+
+/* Projects */
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; letter-spacing: -.02em; }
+.project { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+.project:last-child { border: 0; padding-bottom: 0; }
+.project > img { width: 100%; aspect-ratio: 1200 / 640; object-fit: cover; border-radius: 10px; }
+.project > img.top { object-position: 50% 9%; }
+.project h3 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.01em; }
+.what { margin-top: .5rem; font-size: 1.125rem; }
+.project ul { margin-top: .9rem; padding-left: 1.1rem; color: var(--soft); }
+.project li { margin-top: .25rem; }
+.project li::marker { color: var(--mint); }
+.tech { margin-top: .9rem; font-weight: 600; }
+.when, .where { color: var(--soft); font-size: 1rem; }
+.links { display: flex; gap: 1.5rem; margin-top: .6rem; }
+.links a { display: inline-block; padding-block: .45rem; font-weight: 600; text-underline-offset: .25em; }
+
+/* Game jams */
+.jams { background: #e4eef0; }
+.sub { margin-top: .5rem; color: var(--soft); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 2rem; margin-top: 2rem; }
+.cards img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; }
+.cards .pixel { image-rendering: pixelated; object-position: 50% 25%; }
+.cards h3 { margin: 1rem 0 .25rem; font-size: 1.3rem; }
+.cards .tech { margin-top: .5rem; }
+
+/* Experience */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 2.5rem 4rem; margin-top: 1.8rem; }
+.head { font-size: 1.2rem; padding-bottom: .5rem; border-bottom: 3px solid var(--mint); }
+dt { font-weight: 600; }
+.two dt { margin-top: 1.2rem; font-size: 1.125rem; }
+.tools { margin-top: 3rem; border-top: 1px solid var(--line); }
+.tools div { display: grid; grid-template-columns: 9rem 1fr; gap: .25rem 1.5rem; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+
+/* Contact */
+footer { background: var(--navy); color: #fff; padding-block: clamp(3rem, 7vw, 5rem); }
+footer p { margin-top: .5rem; color: #d3e2f4; font-size: 1.125rem; }
+
+@media (max-width: 700px) {
+  .desk { width: 100%; margin: 0; transform: none; }
+  .project { grid-template-columns: 1fr; }
+  .tools div { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
